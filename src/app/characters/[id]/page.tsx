@@ -3,6 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CharacterForm, type CharacterFormValues } from "@/components/CharacterForm";
+import { SceneGallery } from "@/components/SceneGallery";
 
 export default function EditCharacterPage() {
   const params = useParams<{ id: string }>();
@@ -40,6 +41,7 @@ export default function EditCharacterPage() {
     <section className="narrow">
       <h1>Edit character</h1>
       {error ? <p className="error">{error}</p> : null}
+      {initial ? <SceneGallery characterId={params.id} /> : null}
       {initial ? <CharacterForm characterId={params.id} initial={initial} /> : <p className="muted">Loading…</p>}
       {initial ? (
         <button className="danger" type="button" onClick={onDelete}>
