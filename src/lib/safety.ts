@@ -43,3 +43,120 @@ export const MINOR_CREATE_ERROR =
 
 export const MINOR_CHAT_REFUSAL =
   "I can't continue that. Sexual or romantic content involving anyone under 18 is not allowed.";
+
+export const MINOR_RESEARCH_ERROR =
+  "This character is a minor in canon or under 18. Hearth will not research, create, chat with, or generate scene images for anyone under 18, including an adult version of a minor character.";
+
+const KNOWN_MINOR_NAMES = [
+  "harry potter",
+  "hermione granger",
+  "ron weasley",
+  "ginny weasley",
+  "draco malfoy",
+  "luna lovegood",
+  "neville longbottom",
+  "arya stark",
+  "bran stark",
+  "rickon stark",
+  "sansa stark",
+  "tommen baratheon",
+  "myrcella baratheon",
+  "primrose everdeen",
+  "katniss everdeen",
+  "peeta mellark",
+  "eleven hopper",
+  "mike wheeler",
+  "will byers",
+  "dustin henderson",
+  "lucas sinclair",
+  "max mayfield",
+  "percy jackson",
+  "annabeth chase",
+  "grover underwood",
+  "anakin skywalker",
+  "wednesday addams",
+  "pugsley addams",
+  "charlie brown",
+  "matilda wormwood",
+  "coraline jones",
+  "aang",
+  "katara",
+  "sokka",
+  "toph beifong",
+  "zuko",
+  "edward elric",
+  "alphonse elric",
+  "gon freecss",
+  "killua zoldyck",
+  "naruto uzumaki",
+  "sasuke uchiha",
+  "sakura haruno",
+  "tanjiro kamado",
+  "nezuko kamado",
+  "izuku midoriya",
+  "katsuki bakugo",
+  "ochaco uraraka",
+  "anya forger",
+  "steven universe",
+  "dipper pines",
+  "mabel pines",
+  "kim possible",
+  "danny fenton",
+  "ben tennyson",
+  "miles morales",
+  "peter parker",
+  "kamala khan",
+  "damian wayne",
+  "hiro hamada",
+  "lilo pelekai",
+  "vanellope von schweetz",
+  "riley andersen",
+  "miguel rivera",
+  "merida",
+  "jasmine",
+  "belle",
+  "ariel",
+  "snow white",
+  "aurora",
+  "alice in wonderland",
+  "dorothy gale",
+  "wendy darling",
+  "peter pan",
+  "charlie bucket",
+  "ash ketchum",
+  "sakura kinomoto",
+  "usagi tsukino",
+  "sailor moon",
+  "chibiusa",
+  "madoka kaname",
+  "shinji ikari",
+  "rei ayanami",
+  "asuka langley",
+  "light yagami",
+  "misa amane",
+  "kagome higurashi",
+  "shippo",
+];
+
+function normalizeName(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const KNOWN_MINOR_SET = new Set(KNOWN_MINOR_NAMES.map(normalizeName).filter((name) => name !== ""));
+
+export function isKnownMinorName(name: string): boolean {
+  const normalized = normalizeName(name);
+  if (normalized === "") return false;
+  if (KNOWN_MINOR_SET.has(normalized)) return true;
+  for (const known of KNOWN_MINOR_SET) {
+    if (known.length >= 8 && (normalized === known || normalized.startsWith(`${known} `) || normalized.endsWith(` ${known}`))) {
+      return true;
+    }
+  }
+  return false;
+}

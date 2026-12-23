@@ -5,6 +5,7 @@ import {
   MINOR_CREATE_ERROR,
   parseAdultAge,
 } from "./safety";
+import { deleteScenes } from "./scenes";
 import { clip, parseAvatarColor, parseAvatarEmoji, parseAvatarUrl } from "./validate";
 
 export type Character = {
@@ -141,6 +142,7 @@ export async function updateCharacter(
 export async function deleteCharacter(ownerSub: string, id: string): Promise<boolean> {
   const existing = await getCharacter(ownerSub, id);
   if (!existing) return false;
+  await deleteScenes(ownerSub, id);
   await sql("delete from memories where owner_sub = $1 and character_id = $2", [ownerSub, id]);
   await sql(
     `delete from messages where conversation_id in (

@@ -33,7 +33,7 @@ export default function HomePage() {
       <div className="page-head">
         <div>
           <h1>Your characters</h1>
-          <p>Browse, edit, and chat. Every character here is an adult.</p>
+          <p>Browse, edit, and chat. Research a name to create an adult character from canon.</p>
         </div>
         <Link className="primary" href="/create">
           New character

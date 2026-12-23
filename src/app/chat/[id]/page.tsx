@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
+import { SceneGallery } from "@/components/SceneGallery";
 
 type Character = {
   id: string;
@@ -105,6 +106,7 @@ export default function ChatPage() {
           <h1>Chat</h1>
         )}
       </div>
+      {character ? <SceneGallery characterId={character.id} /> : null}
       {memories.length > 0 ? (
         <aside className="memory">
           <strong>Remembered</strong>
